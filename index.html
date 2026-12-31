@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agência SLOC — Audiovisual & Digital</title>
+    <meta name="description" content="Agência SLOC: edição de vídeo, pós-produção audiovisual, criação de sites e presença digital.">
+    <meta name="theme-color" content="#090D16">
+    <meta property="og:title" content="Agência SLOC — Audiovisual & Digital">
+    <meta property="og:description" content="Edição de vídeo de alto impacto, criação de sites e presença digital.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090D16'/%3E%3Cpath d='M22 9H11l-3 3v3l3 3h10l3 3v2l-3 3H8' fill='none' stroke='%2306B6D4' stroke-width='2.4'/%3E%3C/svg%3E">
 
     <!-- Google Fonts: Space Grotesk (700) & Montserrat (400, 500, 600) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +167,149 @@
         .playhead-line {
             box-shadow: 0 0 10px rgba(21, 94, 117, 0.9);
         }
+
+        /* ---------- Motion tokens (transitions.dev scale) ---------- */
+        :root {
+            --duration-quick: 150ms;
+            --duration-fast: 250ms;
+            --duration-very-slow: 500ms;
+            --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --distance-base: 8px;
+            --scale-medium: 0.97;
+            --blur-large: 8px;
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 2px solid #22A7C9;
+            outline-offset: 3px;
+        }
+
+        /* Menu dropdown mobile: origin-aware open/close (transitions.dev) */
+        .mobile-panel {
+            transform-origin: top center;
+            opacity: 0;
+            transform: scale(var(--scale-medium)) translateY(calc(var(--distance-base) * -1));
+            visibility: hidden;
+            pointer-events: none;
+            max-height: 0;
+            overflow: hidden;
+            transition:
+                opacity var(--duration-quick) var(--ease-smooth-out),
+                transform var(--duration-quick) var(--ease-smooth-out),
+                max-height 0s linear var(--duration-quick),
+                visibility 0s linear var(--duration-quick);
+        }
+        .mobile-panel.open {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
+            pointer-events: auto;
+            max-height: 480px;
+            transition:
+                opacity var(--duration-fast) var(--ease-smooth-out),
+                transform var(--duration-fast) var(--ease-smooth-out),
+                max-height 0s linear 0s,
+                visibility 0s linear 0s;
+        }
+
+        /* Hero: blur text reveal (porte vanilla do BlurText, react-bits) */
+        .blur-word {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(var(--blur-large));
+            transform: translateY(var(--distance-base));
+            animation: blurWordIn var(--duration-very-slow) var(--ease-smooth-out) forwards;
+            animation-delay: calc(var(--i) * 70ms + 120ms);
+        }
+        @keyframes blurWordIn {
+            to { opacity: 1; filter: blur(0); transform: none; }
+        }
+
+        /* ShinyText (react-bits) no CTA principal */
+        .shiny-text {
+            background: linear-gradient(110deg, #fff 35%, #7FD6EA 50%, #fff 65%);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3.2s linear infinite;
+        }
+        @keyframes shine {
+            from { background-position: 120% 0; }
+            to { background-position: -120% 0; }
+        }
+
+        .press { transition: transform var(--duration-quick) var(--ease-smooth-out), background-color 0.25s ease, border-color 0.25s ease; }
+        .press:active { transform: scale(0.98); }
+
+        /* Erro: shake (transitions.dev error-state-shake) */
+        @keyframes t-shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .t-shake { animation: t-shake 320ms var(--ease-smooth-out); }
+        .field-error { border-color: #F87171 !important; }
+        .field-msg { color: #FCA5A5; font-size: 12px; margin-top: 6px; }
+
+        /* Sucesso: check com desenho de path (transitions.dev success-check) */
+        .t-check path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+        .t-check.play path { animation: drawCheck var(--duration-very-slow) var(--ease-smooth-out) 120ms forwards; }
+        @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+        .t-pop { animation: popIn var(--duration-very-slow) cubic-bezier(0.34, 1.36, 0.64, 1) both; }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); filter: blur(var(--blur-large)); }
+            to { opacity: 1; transform: none; filter: blur(0); }
+        }
+
+
+        /* StarBorder (react-bits) — porte em CSS puro: um cometa de luz percorre a borda */
+        @property --star-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+        .star-border {
+            --star-color: #25D366;
+            --star-thickness: 2px;
+            isolation: isolate;
+            background: #0B1220;
+            color: #F8FAFC;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 0 22px -8px rgba(37, 211, 102, 0.55);
+            transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-fast) var(--ease-smooth-out);
+        }
+        .star-border:not(.fixed) { position: relative; }
+        .star-border:hover { background: #101A2E; }
+        .star-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: inherit;
+            padding: var(--star-thickness);
+            background: conic-gradient(from var(--star-angle), transparent 0deg, transparent 160deg, color-mix(in srgb, var(--star-color) 30%, transparent) 260deg, var(--star-color) 340deg, #fff 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            animation: star-orbit 4s linear infinite;
+            pointer-events: none;
+        }
+        .star-border:hover::before { animation-duration: 1.8s; }
+        .star-border-wa { --star-color: #25D366; }
+        .star-border svg { color: #25D366; }
+        @keyframes star-orbit { to { --star-angle: 360deg; } }
+        @media (prefers-reduced-motion: reduce) {
+            .star-border::before { animation: none; --star-angle: 300deg; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .blur-word { opacity: 1; filter: none; transform: none; animation: none; }
+            .shiny-text { animation: none; background: none; -webkit-text-fill-color: #fff; }
+            .t-shake, .t-pop { animation: none; }
+            .t-check path { stroke-dashoffset: 0; animation: none !important; }
+            .mobile-panel, .mobile-panel.open { transition: none; }
+            .animate-pulse { animation: none; }
+            html { scroll-behavior: auto !important; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-petrol selection:text-white">
@@ -170,11 +320,17 @@
     <div class="tech-grid"></div>
 
     <!-- Floating Timecode Indicator (Desktop) -->
-    <div class="fixed bottom-6 right-6 z-40 hidden md:flex items-center gap-3 px-4 py-2 rounded-lg bg-midnight/80 backdrop-blur-md border border-petrol/40 text-xs tracking-widest text-slate-300 font-medium select-none">
+    <div class="fixed bottom-6 left-6 z-40 hidden md:flex items-center gap-3 px-4 py-2 rounded-lg bg-midnight/80 backdrop-blur-md border border-petrol/40 text-xs tracking-widest text-slate-300 font-medium select-none">
         <span class="w-2 h-2 rounded-full bg-petrol animate-pulse"></span>
         <span class="text-slate-400">TC</span>
         <span id="live-timecode" class="font-mono text-white">00:00:00:00</span>
     </div>
+
+    <!-- Botão flutuante WhatsApp -->
+    <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Agência SLOC no WhatsApp" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[60] flex items-center gap-2.5 h-14 px-5 rounded-full font-semibold text-sm star-border press">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span class="hidden sm:inline">WhatsApp</span>
+    </a>
 
     <!-- 1. NAVBAR FIXA GLASSMÓRFICA -->
     <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-petrol/25">
@@ -217,10 +373,10 @@
 
             <!-- CTA + Mobile Menu Button -->
             <div class="flex items-center gap-3">
-                <a href="#projetos" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-petrol hover:bg-petrolLight text-white text-xs font-semibold tracking-widest uppercase transition-colors">
+                <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-xs font-semibold tracking-widest uppercase star-border press">
                     Fale Conosco
                 </a>
-                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-lg border border-petrol/40 bg-midnight/60 text-slate-200 hover:text-white" aria-label="Abrir menu">
+                <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2.5 rounded-lg border border-petrol/40 bg-midnight/60 text-slate-200 hover:text-white" aria-label="Abrir menu">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -229,12 +385,12 @@
         </div>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-petrol/30 px-6 py-5 space-y-4">
+        <div id="mobile-menu" class="mobile-panel md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-petrol/30 px-6 py-5 space-y-4">
             <a href="#agencia" class="mobile-link block text-sm font-medium tracking-widest uppercase text-slate-200 hover:text-white">A Agência</a>
             <a href="#expertise" class="mobile-link block text-sm font-medium tracking-widest uppercase text-slate-200 hover:text-white">Expertise</a>
             <a href="#processo" class="mobile-link block text-sm font-medium tracking-widest uppercase text-slate-200 hover:text-white">Processo</a>
             <a href="#projetos" class="mobile-link block text-sm font-medium tracking-widest uppercase text-slate-200 hover:text-white">Projetos</a>
-            <a href="#projetos" class="mobile-link block w-full text-center px-5 py-3 rounded-lg bg-petrol text-white text-xs font-semibold tracking-widest uppercase">Fale Conosco</a>
+            <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="mobile-link block w-full text-center px-5 py-3 rounded-lg text-xs font-semibold tracking-widest uppercase star-border press">Fale Conosco</a>
         </div>
     </header>
 
@@ -248,13 +404,13 @@
                     <!-- Section Tag -->
                     <div class="inline-flex items-center gap-3 mb-6 reveal">
                         <span class="w-8 h-px bg-petrol"></span>
-                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">01 // A AGÊNCIA</span>
+                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">A Agência</span>
                     </div>
 
                     <!-- Main Title -->
-                    <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-white mb-6 reveal">
-                        AUDIOVISUAL<br>
-                        <span class="text-slate-300">&amp; DIGITAL</span>
+                    <h1 id="hero-title" aria-label="Audiovisual e Digital" class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-white mb-6">
+                        <span data-blur-words aria-hidden="true">AUDIOVISUAL</span><br>
+                        <span class="text-slate-300" data-blur-words aria-hidden="true">&amp; DIGITAL</span>
                     </h1>
 
                     <!-- Subtitle -->
@@ -272,8 +428,7 @@
                     <!-- CTA Buttons -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 reveal">
                         <a href="#projetos" class="inline-flex items-center justify-center px-7 py-4 rounded-lg bg-petrol hover:bg-petrolLight text-white text-xs font-semibold tracking-widest uppercase transition-all">
-                            Iniciar Projeto
-                        </a>
+                            <span class="shiny-text">Iniciar Projeto</span>                        </a>
                         <a href="#expertise" class="inline-flex items-center justify-center px-7 py-4 rounded-lg bg-midnight/70 hover:bg-midnight border border-petrol/50 hover:border-petrol text-slate-200 hover:text-white text-xs font-semibold tracking-widest uppercase backdrop-blur-md transition-all">
                             Ver Expertise
                         </a>
@@ -337,7 +492,7 @@
                     <div>
                         <div class="inline-flex items-center gap-3 mb-4">
                             <span class="w-8 h-px bg-petrol"></span>
-                            <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">02 // EXPERTISE</span>
+                            <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">Expertise</span>
                         </div>
                         <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">O QUE FAZEMOS</h2>
                     </div>
@@ -431,7 +586,7 @@
                 <div class="mb-14 reveal">
                     <div class="inline-flex items-center gap-3 mb-4">
                         <span class="w-8 h-px bg-petrol"></span>
-                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">03 // FLUXO DE PRODUÇÃO</span>
+                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">Fluxo de produção</span>
                     </div>
                     <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">RIGOR EM CADA ETAPA</h2>
                 </div>
@@ -492,16 +647,17 @@
                 <div class="text-center mb-12 reveal">
                     <div class="inline-flex items-center justify-center gap-3 mb-4">
                         <span class="w-8 h-px bg-petrol"></span>
-                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">04 // PROJETOS</span>
+                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">Projetos</span>
                         <span class="w-8 h-px bg-petrol"></span>
                     </div>
                     <h2 class="font-display font-bold text-4xl sm:text-6xl text-white tracking-tight mb-3">VAMOS PRODUZIR?</h2>
-                    <p class="text-sm sm:text-base text-slate-300">Domínio técnico e acabamento de ponta.</p>
+                    <p class="text-sm sm:text-base text-slate-300 mb-8">Domínio técnico e acabamento de ponta. Fale direto com a gente ou monte o briefing abaixo.</p>
+                    <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg text-xs font-semibold tracking-widest uppercase star-border press"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Chamar no WhatsApp</a>
                 </div>
 
                 <!-- Interactive Briefing Form -->
                 <div class="glass-card rounded-2xl p-6 sm:p-10 reveal">
-                    <form id="briefing-form" class="space-y-6">
+                    <form id="briefing-form" class="space-y-6" novalidate>
                         <!-- Multi-select Service Chips -->
                         <div>
                             <label class="block text-xs font-semibold tracking-widest uppercase text-slate-300 mb-3">
@@ -535,21 +691,22 @@
 
                         <!-- Submit Button -->
                         <div class="pt-2">
-                            <button type="submit" class="w-full py-4 rounded-lg bg-petrol hover:bg-petrolLight text-white text-xs font-semibold tracking-[0.2em] uppercase transition-all">
-                                FALE CONOSCO
+                            <button type="submit" class="star-border press w-full py-4 rounded-lg text-xs font-semibold tracking-[0.2em] uppercase inline-flex items-center justify-center gap-3">
+                                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Enviar briefing pelo WhatsApp
                             </button>
                         </div>
                     </form>
 
                     <!-- Interactive Confirmation State (Hidden by default) -->
-                    <div id="form-confirmation" class="hidden text-center py-8 space-y-5">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-petrol/25 border border-petrol flex items-center justify-center text-white">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div id="form-confirmation" class="hidden text-center py-8 space-y-5" role="status" aria-live="polite">
+                        <div class="t-pop w-14 h-14 mx-auto rounded-full bg-petrol/25 border border-petrol flex items-center justify-center text-white">
+                            <svg class="t-check w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                         </div>
-                        <h3 class="font-display font-bold text-2xl text-white">Briefing Recebido</h3>
+                        <h3 class="font-display font-bold text-2xl text-white">Briefing pronto</h3>
                         <p id="confirmation-summary" class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed"></p>
+                        <a id="wa-retry" href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 mr-2 rounded-lg text-xs font-semibold tracking-widest uppercase star-border press">WhatsApp não abriu? Clique aqui</a>
                         <button type="button" id="reset-form-btn" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-midnight border border-petrol/50 hover:border-petrol text-xs font-semibold tracking-widest uppercase text-slate-200 hover:text-white transition-colors">
                             Enviar Novo Briefing
                         </button>
@@ -611,7 +768,7 @@
 
             try {
                 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.25 : 1.75));
                 renderer.setSize(window.innerWidth, window.innerHeight);
                 renderer.toneMapping = THREE.ACESFilmicToneMapping;
                 renderer.toneMappingExposure = 1.1;
@@ -731,8 +888,16 @@
 
                 // Animation Loop
                 const clock = new THREE.Clock();
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let running = true;
+                document.addEventListener('visibilitychange', () => {
+                    const wasRunning = running;
+                    running = !document.hidden;
+                    if (running && !wasRunning && !reduceMotion) animate();
+                });
                 function animate() {
-                    requestAnimationFrame(animate);
+                    if (!running) return;
+                    if (!reduceMotion) requestAnimationFrame(animate);
                     const t = clock.getElapsedTime();
 
                     // Smooth Mouse Interpolation
@@ -769,12 +934,48 @@
             // Mobile Menu Toggle
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
+            const setMenu = (open) => {
+                mobileMenu.classList.toggle('open', open);
+                menuBtn.setAttribute('aria-expanded', String(open));
+            };
+            menuBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
             document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                link.addEventListener('click', () => setMenu(false));
             });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Hero: BlurText vanilla (react-bits) — palavras entram com blur + stagger
+            document.querySelectorAll('[data-blur-words]').forEach((el, blockIdx) => {
+                const words = el.textContent.trim().split(/\s+/);
+                el.textContent = '';
+                words.forEach((w, i) => {
+                    const s = document.createElement('span');
+                    s.className = 'blur-word';
+                    s.style.setProperty('--i', blockIdx * 2 + i);
+                    s.textContent = w;
+                    el.appendChild(s);
+                    if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+                });
+            });
+
+            // Text swap com blur (transitions.dev text-states-swap)
+            function swapContent(container, update) {
+                if (reduceMotion || !container.animate) { update(); return; }
+                const out = container.animate(
+                    [{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(2px)', transform: 'translateY(-4px)' }],
+                    { duration: 150, easing: 'ease-in-out', fill: 'forwards' }
+                );
+                out.onfinish = () => {
+                    update();
+                    out.cancel();
+                    container.animate(
+                        [{ opacity: 0, filter: 'blur(2px)', transform: 'translateY(4px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+                        { duration: 250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                    );
+                };
+            }
 
             // Glass Card Hover Spotlight
             document.querySelectorAll('.glass-card').forEach(card => {
@@ -864,8 +1065,9 @@
             const panelDesc = document.getElementById('panel-desc');
             const panelList = document.getElementById('panel-list');
 
-            function renderExpertise(key) {
+            function renderExpertise(key, animated = true) {
                 const data = expertiseData[key];
+                const apply = () => {
                 panelTag.textContent = data.tag;
                 panelTitle.textContent = data.title;
                 panelDesc.textContent = data.desc;
@@ -875,16 +1077,21 @@
                         <span class="text-xs sm:text-sm text-slate-200">${item}</span>
                     </div>
                 `).join('');
+                };
+                if (animated) swapContent(document.getElementById('deliverables-panel'), apply); else apply();
             }
 
             document.querySelectorAll('.expertise-card').forEach(card => {
+                card.setAttribute('aria-pressed', card.classList.contains('active-card'));
                 card.addEventListener('click', () => {
-                    document.querySelectorAll('.expertise-card').forEach(c => c.classList.remove('active-card'));
+                    if (card.classList.contains('active-card')) return;
+                    document.querySelectorAll('.expertise-card').forEach(c => { c.classList.remove('active-card'); c.setAttribute('aria-pressed', 'false'); });
                     card.classList.add('active-card');
+                    card.setAttribute('aria-pressed', 'true');
                     renderExpertise(card.dataset.service);
                 });
             });
-            renderExpertise('edicao');
+            renderExpertise('edicao', false);
 
             // Process Interactive Steps Data
             const processData = [
@@ -917,8 +1124,10 @@
             const stepDesc = document.getElementById('step-desc');
             const stepTags = document.getElementById('step-tags');
 
-            function renderStep(index) {
+            const stepPanel = stepTitle.closest('.glass-card');
+            function renderStep(index, animated = true) {
                 const step = processData[index];
+                const apply = () => {
                 stepBadge.textContent = step.badge;
                 stepCode.textContent = step.code;
                 stepTitle.textContent = step.title;
@@ -926,10 +1135,16 @@
                 stepTags.innerHTML = step.tags.map(t => `
                     <span class="px-3 py-1.5 rounded-md bg-obsidian/80 border border-petrol/35 text-xs text-slate-300">${t}</span>
                 `).join('');
+                };
+                if (animated) swapContent(stepPanel, apply); else apply();
             }
 
             document.querySelectorAll('.process-step').forEach(btn => {
+                btn.setAttribute('aria-pressed', btn.classList.contains('active-card'));
                 btn.addEventListener('click', () => {
+                    if (btn.classList.contains('active-card')) return;
+                    document.querySelectorAll('.process-step').forEach(b => b.setAttribute('aria-pressed', 'false'));
+                    btn.setAttribute('aria-pressed', 'true');
                     document.querySelectorAll('.process-step').forEach(b => {
                         b.classList.remove('active-card');
                         const dot = b.querySelector('span.rounded-full');
@@ -947,12 +1162,14 @@
                     renderStep(Number(btn.dataset.step));
                 });
             });
-            renderStep(0);
+            renderStep(0, false);
 
             // Multi-select Service Chips
             document.querySelectorAll('.service-chip').forEach(chip => {
+                chip.setAttribute('aria-pressed', chip.classList.contains('selected'));
                 chip.addEventListener('click', () => {
                     chip.classList.toggle('selected');
+                    chip.setAttribute('aria-pressed', chip.classList.contains('selected'));
                 });
             });
 
@@ -962,8 +1179,35 @@
             const confirmationSummary = document.getElementById('confirmation-summary');
             const resetBtn = document.getElementById('reset-form-btn');
 
+            // Número da agência (DDI + DDD + número, só dígitos).
+            const WHATSAPP_NUMBER = '5587999954820';
+
+            const requiredFields = ['input-name', 'input-contact', 'input-details'].map(id => document.getElementById(id));
+            function clearError(field) {
+                field.classList.remove('field-error');
+                field.removeAttribute('aria-invalid');
+                const msg = field.parentElement.querySelector('.field-msg');
+                if (msg) msg.remove();
+            }
+            requiredFields.forEach(f => f.addEventListener('input', () => clearError(f)));
+
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
+                let firstInvalid = null;
+                requiredFields.forEach(f => {
+                    clearError(f);
+                    if (!f.value.trim()) {
+                        f.classList.add('field-error');
+                        f.setAttribute('aria-invalid', 'true');
+                        const msg = document.createElement('p');
+                        msg.className = 'field-msg';
+                        msg.textContent = 'Preencha este campo.';
+                        f.parentElement.appendChild(msg);
+                        f.classList.remove('t-shake'); void f.offsetWidth; f.classList.add('t-shake');
+                        if (!firstInvalid) firstInvalid = f;
+                    }
+                });
+                if (firstInvalid) { firstInvalid.focus(); return; }
                 const name = document.getElementById('input-name').value.trim();
                 const selectedServices = Array.from(document.querySelectorAll('.service-chip.selected'))
                     .map(c => c.dataset.value);
@@ -972,9 +1216,17 @@
                     ? selectedServices.join(', ')
                     : 'Projeto Personalizado';
 
-                confirmationSummary.textContent = `Obrigado, ${name}. Recebemos seu interesse em ${servicesText} e retornaremos em breve pelo canal informado.`;
+                const contact = document.getElementById('input-contact').value.trim();
+                const details = document.getElementById('input-details').value.trim();
+                const text = `Olá! Vim pelo site da Agência SLOC.\n\n*Nome:* ${name}\n*Contato:* ${contact}\n*Serviços:* ${servicesText}\n*Projeto:* ${details}`;
+                const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+                document.getElementById('wa-retry').href = waUrl;
+                window.open(waUrl, '_blank', 'noopener');
+                confirmationSummary.textContent = `Abrimos o WhatsApp com seu briefing sobre ${servicesText}. Basta tocar em enviar para falar com a agência.`;
                 form.classList.add('hidden');
                 confirmation.classList.remove('hidden');
+                const check = confirmation.querySelector('.t-check');
+                check.classList.remove('play'); void check.getBoundingClientRect(); check.classList.add('play');
             });
 
             resetBtn.addEventListener('click', () => {
