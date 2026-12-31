@@ -39,8 +39,9 @@
         }
     </script>
 
-    <!-- Three.js r128 -->
+    <!-- Three.js r128 + GLTFLoader -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
     <style>
         /* Base & Scrollbar */
@@ -259,25 +260,6 @@
         }
         .wa-btn:hover { background: #1EBE5A; box-shadow: 0 14px 34px -10px rgba(37, 211, 102, 0.7), 0 6px 18px rgba(0, 0, 0, 0.5); }
 
-        /* Câmera da referência: inclina com o cursor */
-        .hero-camera {
-            position: absolute;
-            right: max(1rem, 3vw);
-            top: 50%;
-            width: min(36vw, 540px);
-            pointer-events: none;
-            transform: translateY(-46%) perspective(1100px) rotateY(calc(var(--mx, 0) * -9deg)) rotateX(calc(var(--my, 0) * 6deg)) translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px), 0);
-            will-change: transform;
-        }
-        .hero-camera img {
-            width: 100%;
-            height: auto;
-            display: block;
-            mix-blend-mode: lighten;
-            filter: brightness(1.12) contrast(1.05) saturate(1.1);
-            -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
-            mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
-        }
         .studio-frame { box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(80, 180, 220, 0.35); }
         @media (prefers-reduced-motion: reduce) {
             .reveal { opacity: 1; transform: none; transition: none; }
@@ -371,7 +353,6 @@
 
         <!-- 2. HERO (01 // A AGÊNCIA) -->
         <section id="agencia" class="relative min-h-screen flex items-center pt-28 pb-20 px-5 sm:px-8">
-            <div class="hero-camera hidden md:block" aria-hidden="true"><img src="assets/camera.jpg" alt="" width="296" height="293" decoding="async"></div>
             <div class="max-w-7xl mx-auto w-full relative z-10">
                 <div class="max-w-3xl">
                     <!-- Section Tag -->
@@ -871,6 +852,46 @@
                 }
                 updateRibbon(0);
 
+                /* 4) Câmera 3D real (CC0 Poly Haven Camera_01, sem alça) */
+                const heroCamGroup = new THREE.Group();
+                scene.add(heroCamGroup);
+                const camKey = new THREE.DirectionalLight(0xf8fafc, 1.15);
+                camKey.position.set(5, 5, 6);
+                scene.add(camKey);
+                const camRim = new THREE.DirectionalLight(0x2aa3c8, 1.9);
+                camRim.position.set(-5, 3, -4);
+                scene.add(camRim);
+
+                if (typeof THREE.GLTFLoader !== 'undefined') {
+                    const loader = new THREE.GLTFLoader();
+                    loader.load('assets/camera.glb', (gltf) => {
+                        const model = gltf.scene;
+                        model.traverse((obj) => {
+                            if (obj.isMesh && obj.material) {
+                                const m = obj.material;
+                                const mName = (m.name || '').toLowerCase();
+                                if (mName.includes('lens') && !mName.includes('body')) {
+                                    // Vidro óptico escuro com leve reflexo azulado (evita estouro branco)
+                                    m.color.setHex(0x0b1628);
+                                    m.metalness = 0.25;
+                                    m.roughness = 0.08;
+                                    m.envMapIntensity = 0.45;
+                                    m.transparent = true;
+                                    m.opacity = 0.92;
+                                } else {
+                                    m.envMapIntensity = 0.72;
+                                }
+                                m.needsUpdate = true;
+                            }
+                        });
+                        model.scale.setScalar(1.32);
+                        model.rotation.set(0.14, -0.78, 0.04);
+                        heroCamGroup.add(model);
+                    }, undefined, (err) => {
+                        console.warn('Falha ao carregar camera.glb:', err);
+                    });
+                }
+
                 /* ---- Layout responsivo ---- */
                 const layout = { s: 1, side: 1 };
                 function applyLayout() {
@@ -942,6 +963,21 @@
 
                     if (idle) updateRibbon(t);
                     ribbon.position.y = -ptr.sy * 0.5;
+
+                    // câmera 3D real no lado direito do hero
+                    const camScale = mob ? 0.48 : (window.innerWidth < 1100 ? 0.72 : 1.0);
+                    heroCamGroup.scale.setScalar(camScale);
+                    heroCamGroup.visible = !mob || sp < 0.18;
+                    heroCamGroup.position.set(
+                        (mob ? 0.42 : 0.40) * h + ptr.sx * 0.55,
+                        (mob ? 2.55 : -0.1) + Math.sin(t * 0.65) * 0.16 - ptr.sy * 0.35 + sp * 11.5,
+                        1.8
+                    );
+                    heroCamGroup.rotation.set(
+                        ptr.sy * 0.24 + Math.sin(t * 0.45) * 0.03,
+                        ptr.sx * 0.38 - sp * 0.5,
+                        Math.sin(t * 0.35) * 0.02
+                    );
 
                     fill.position.set(-6 + ptr.sx * 6, -3 - ptr.sy * 4, 6);
 
