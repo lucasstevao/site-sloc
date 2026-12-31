@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agência SLOC — Audiovisual & Digital</title>
     <meta name="description" content="Agência SLOC: edição de vídeo, pós-produção audiovisual, criação de sites e presença digital.">
-    <meta name="theme-color" content="#090D16">
+    <meta name="theme-color" content="#0E1730">
     <meta property="og:title" content="Agência SLOC — Audiovisual & Digital">
     <meta property="og:description" content="Edição de vídeo de alto impacto, criação de sites e presença digital.">
     <meta property="og:type" content="website">
@@ -24,11 +24,11 @@
             theme: {
                 extend: {
                     colors: {
-                        obsidian: '#090D16',
-                        midnight: '#0F172A',
-                        indigoDark: '#1E1B4B',
-                        petrol: '#155E75',
-                        petrolLight: '#1E7E9C',
+                        obsidian: '#0E1730',
+                        midnight: '#1A2850',
+                        indigoDark: '#2D2C80',
+                        petrol: '#1B7894',
+                        petrolLight: '#2AA3C8',
                     },
                     fontFamily: {
                         display: ['"Space Grotesk"', 'sans-serif'],
@@ -45,7 +45,7 @@
     <style>
         /* Base & Scrollbar */
         html, body {
-            background-color: #090D16;
+            background-color: #0E1730;
             color: #F8FAFC;
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
@@ -55,7 +55,7 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #090D16;
+            background: #0E1730;
         }
         ::-webkit-scrollbar-thumb {
             background: #155E75;
@@ -80,9 +80,9 @@
             z-index: 0;
             pointer-events: none;
             background:
-                radial-gradient(circle at 18% 25%, rgba(30, 27, 75, 0.35) 0%, transparent 45%),
-                radial-gradient(circle at 82% 70%, rgba(21, 94, 117, 0.18) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.4) 0%, transparent 70%);
+                radial-gradient(circle at 18% 25%, rgba(79, 70, 229, 0.30) 0%, transparent 45%),
+                radial-gradient(circle at 82% 70%, rgba(34, 167, 201, 0.24) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(26, 40, 80, 0.4) 0%, transparent 70%);
         }
 
         /* Ultrathin Geometric Grid Overlay */
@@ -92,8 +92,8 @@
             z-index: 1;
             pointer-events: none;
             background-image:
-                linear-gradient(to right, rgba(21, 94, 117, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(21, 94, 117, 0.06) 1px, transparent 1px);
+                linear-gradient(to right, rgba(60, 170, 210, 0.13) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(60, 170, 210, 0.10) 1px, transparent 1px);
             background-size: 120px 120px;
             mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
             -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
@@ -102,10 +102,8 @@
         /* Glassmorphic Card with Cursor Spotlight */
         .glass-card {
             position: relative;
-            background: rgba(15, 23, 42, 0.58);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(21, 94, 117, 0.32);
+            background: rgba(22, 36, 74, 0.86);
+            border: 1px solid rgba(60, 160, 205, 0.38);
             transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
             overflow: hidden;
         }
@@ -132,7 +130,7 @@
         .glass-card:hover,
         .glass-card.active-card {
             border-color: rgba(21, 94, 117, 0.85);
-            background: rgba(15, 23, 42, 0.78);
+            background: rgba(26, 40, 80, 0.78);
         }
 
         /* Reveal Animations */
@@ -149,9 +147,9 @@
         /* Service Chip Active State */
         .service-chip {
             border: 1px solid rgba(21, 94, 117, 0.45);
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(26, 40, 80, 0.6);
             color: #CBD5E1;
-            transition: all 0.25s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
         .service-chip:hover {
             border-color: #155E75;
@@ -173,7 +171,8 @@
             --duration-quick: 150ms;
             --duration-fast: 250ms;
             --duration-very-slow: 500ms;
-            --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
             --distance-base: 8px;
             --scale-medium: 0.97;
             --blur-large: 8px;
@@ -194,8 +193,8 @@
             max-height: 0;
             overflow: hidden;
             transition:
-                opacity var(--duration-quick) var(--ease-smooth-out),
-                transform var(--duration-quick) var(--ease-smooth-out),
+                opacity var(--duration-quick) var(--ease-out),
+                transform var(--duration-quick) var(--ease-out),
                 max-height 0s linear var(--duration-quick),
                 visibility 0s linear var(--duration-quick);
         }
@@ -206,8 +205,8 @@
             pointer-events: auto;
             max-height: 480px;
             transition:
-                opacity var(--duration-fast) var(--ease-smooth-out),
-                transform var(--duration-fast) var(--ease-smooth-out),
+                opacity var(--duration-fast) var(--ease-out),
+                transform var(--duration-fast) var(--ease-out),
                 max-height 0s linear 0s,
                 visibility 0s linear 0s;
         }
@@ -218,29 +217,15 @@
             opacity: 0;
             filter: blur(var(--blur-large));
             transform: translateY(var(--distance-base));
-            animation: blurWordIn var(--duration-very-slow) var(--ease-smooth-out) forwards;
+            animation: blurWordIn var(--duration-very-slow) var(--ease-out) forwards;
             animation-delay: calc(var(--i) * 70ms + 120ms);
         }
         @keyframes blurWordIn {
             to { opacity: 1; filter: blur(0); transform: none; }
         }
 
-        /* ShinyText (react-bits) no CTA principal */
-        .shiny-text {
-            background: linear-gradient(110deg, #fff 35%, #7FD6EA 50%, #fff 65%);
-            background-size: 220% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 3.2s linear infinite;
-        }
-        @keyframes shine {
-            from { background-position: 120% 0; }
-            to { background-position: -120% 0; }
-        }
-
-        .press { transition: transform var(--duration-quick) var(--ease-smooth-out), background-color 0.25s ease, border-color 0.25s ease; }
-        .press:active { transform: scale(0.98); }
+        .press { transition: transform var(--duration-quick) var(--ease-out), background-color 0.25s ease, border-color 0.25s ease; }
+        .press:active { transform: scale(0.97); }
 
         /* Erro: shake (transitions.dev error-state-shake) */
         @keyframes t-shake {
@@ -250,60 +235,54 @@
             60% { transform: translateX(-6px); }
             80% { transform: translateX(6px); }
         }
-        .t-shake { animation: t-shake 320ms var(--ease-smooth-out); }
+        .t-shake { animation: t-shake 320ms var(--ease-out); }
         .field-error { border-color: #F87171 !important; }
         .field-msg { color: #FCA5A5; font-size: 12px; margin-top: 6px; }
 
         /* Sucesso: check com desenho de path (transitions.dev success-check) */
         .t-check path { stroke-dasharray: 24; stroke-dashoffset: 24; }
-        .t-check.play path { animation: drawCheck var(--duration-very-slow) var(--ease-smooth-out) 120ms forwards; }
+        .t-check.play path { animation: drawCheck var(--duration-very-slow) var(--ease-out) 120ms forwards; }
         @keyframes drawCheck { to { stroke-dashoffset: 0; } }
         .t-pop { animation: popIn var(--duration-very-slow) cubic-bezier(0.34, 1.36, 0.64, 1) both; }
         @keyframes popIn {
-            from { opacity: 0; transform: scale(0.8); filter: blur(var(--blur-large)); }
+            from { opacity: 0; transform: scale(0.92); filter: blur(var(--blur-large)); }
             to { opacity: 1; transform: none; filter: blur(0); }
         }
 
 
-        /* StarBorder (react-bits) — porte em CSS puro: um cometa de luz percorre a borda */
-        @property --star-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-        .star-border {
-            --star-color: #25D366;
-            --star-thickness: 2px;
-            isolation: isolate;
-            background: #0B1220;
-            color: #F8FAFC;
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 0 22px -8px rgba(37, 211, 102, 0.55);
-            transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-fast) var(--ease-smooth-out);
+        /* Botões WhatsApp: cor oficial + sombras */
+        .wa-btn {
+            background: #25D366;
+            color: #06240F;
+            box-shadow: 0 10px 28px -10px rgba(37, 211, 102, 0.55), 0 4px 14px rgba(0, 0, 0, 0.45);
+            transition: transform var(--duration-quick) var(--ease-out), background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
         }
-        .star-border:not(.fixed) { position: relative; }
-        .star-border:hover { background: #101A2E; }
-        .star-border::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            border-radius: inherit;
-            padding: var(--star-thickness);
-            background: conic-gradient(from var(--star-angle), transparent 0deg, transparent 160deg, color-mix(in srgb, var(--star-color) 30%, transparent) 260deg, var(--star-color) 340deg, #fff 360deg);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-            animation: star-orbit 4s linear infinite;
-            pointer-events: none;
-        }
-        .star-border:hover::before { animation-duration: 1.8s; }
-        .star-border-wa { --star-color: #25D366; }
-        .star-border svg { color: #25D366; }
-        @keyframes star-orbit { to { --star-angle: 360deg; } }
-        @media (prefers-reduced-motion: reduce) {
-            .star-border::before { animation: none; --star-angle: 300deg; }
-        }
+        .wa-btn:hover { background: #1EBE5A; box-shadow: 0 14px 34px -10px rgba(37, 211, 102, 0.7), 0 6px 18px rgba(0, 0, 0, 0.5); }
 
+        /* Câmera da referência: inclina com o cursor */
+        .hero-camera {
+            position: absolute;
+            right: max(1rem, 3vw);
+            top: 50%;
+            width: min(36vw, 540px);
+            pointer-events: none;
+            transform: translateY(-46%) perspective(1100px) rotateY(calc(var(--mx, 0) * -9deg)) rotateX(calc(var(--my, 0) * 6deg)) translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px), 0);
+            will-change: transform;
+        }
+        .hero-camera img {
+            width: 100%;
+            height: auto;
+            display: block;
+            mix-blend-mode: lighten;
+            filter: brightness(1.12) contrast(1.05) saturate(1.1);
+            -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
+        }
+        .studio-frame { box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(80, 180, 220, 0.35); }
         @media (prefers-reduced-motion: reduce) {
             .reveal { opacity: 1; transform: none; transition: none; }
             .blur-word { opacity: 1; filter: none; transform: none; animation: none; }
-            .shiny-text { animation: none; background: none; -webkit-text-fill-color: #fff; }
+
             .t-shake, .t-pop { animation: none; }
             .t-check path { stroke-dashoffset: 0; animation: none !important; }
             .mobile-panel, .mobile-panel.open { transition: none; }
@@ -319,15 +298,8 @@
     <canvas id="bg-canvas"></canvas>
     <div class="tech-grid"></div>
 
-    <!-- Floating Timecode Indicator (Desktop) -->
-    <div class="fixed bottom-6 left-6 z-40 hidden md:flex items-center gap-3 px-4 py-2 rounded-lg bg-midnight/80 backdrop-blur-md border border-petrol/40 text-xs tracking-widest text-slate-300 font-medium select-none">
-        <span class="w-2 h-2 rounded-full bg-petrol animate-pulse"></span>
-        <span class="text-slate-400">TC</span>
-        <span id="live-timecode" class="font-mono text-white">00:00:00:00</span>
-    </div>
-
     <!-- Botão flutuante WhatsApp -->
-    <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Agência SLOC no WhatsApp" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[60] flex items-center gap-2.5 h-14 px-5 rounded-full font-semibold text-sm star-border press">
+    <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Agência SLOC no WhatsApp" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[60] flex items-center gap-2.5 h-14 px-5 rounded-full font-semibold text-sm wa-btn press">
         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
         <span class="hidden sm:inline">WhatsApp</span>
     </a>
@@ -364,7 +336,7 @@
             </a>
 
             <!-- Links Desktop -->
-            <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-widest uppercase text-slate-300">
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-100">
                 <a href="#agencia" class="hover:text-white transition-colors">A Agência</a>
                 <a href="#expertise" class="hover:text-white transition-colors">Expertise</a>
                 <a href="#processo" class="hover:text-white transition-colors">Processo</a>
@@ -373,7 +345,7 @@
 
             <!-- CTA + Mobile Menu Button -->
             <div class="flex items-center gap-3">
-                <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-xs font-semibold tracking-widest uppercase star-border press">
+                <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold wa-btn press">
                     Fale Conosco
                 </a>
                 <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2.5 rounded-lg border border-petrol/40 bg-midnight/60 text-slate-200 hover:text-white" aria-label="Abrir menu">
@@ -386,11 +358,11 @@
 
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="mobile-panel md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-petrol/30 px-6 py-5 space-y-4">
-            <a href="#agencia" class="mobile-link block text-sm font-medium tracking-widest uppercase text-slate-200 hover:text-white">A Agência</a>
-            <a href="#expertise" class="mobile-link block text-sm font-medium tracking-widest uppercase text-slate-200 hover:text-white">Expertise</a>
-            <a href="#processo" class="mobile-link block text-sm font-medium tracking-widest uppercase text-slate-200 hover:text-white">Processo</a>
-            <a href="#projetos" class="mobile-link block text-sm font-medium tracking-widest uppercase text-slate-200 hover:text-white">Projetos</a>
-            <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="mobile-link block w-full text-center px-5 py-3 rounded-lg text-xs font-semibold tracking-widest uppercase star-border press">Fale Conosco</a>
+            <a href="#agencia" class="mobile-link block text-base font-medium text-slate-200 hover:text-white">A Agência</a>
+            <a href="#expertise" class="mobile-link block text-base font-medium text-slate-200 hover:text-white">Expertise</a>
+            <a href="#processo" class="mobile-link block text-base font-medium text-slate-200 hover:text-white">Processo</a>
+            <a href="#projetos" class="mobile-link block text-base font-medium text-slate-200 hover:text-white">Projetos</a>
+            <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="mobile-link block w-full text-center px-5 py-3 rounded-lg text-sm font-semibold wa-btn press">Fale Conosco</a>
         </div>
     </header>
 
@@ -398,38 +370,28 @@
     <main class="relative z-10">
 
         <!-- 2. HERO (01 // A AGÊNCIA) -->
-        <section id="agencia" class="min-h-screen flex items-center pt-28 pb-20 px-5 sm:px-8">
-            <div class="max-w-7xl mx-auto w-full">
+        <section id="agencia" class="relative min-h-screen flex items-center pt-28 pb-20 px-5 sm:px-8">
+            <div class="hero-camera hidden md:block" aria-hidden="true"><img src="assets/camera.jpg" alt="" width="296" height="293" decoding="async"></div>
+            <div class="max-w-7xl mx-auto w-full relative z-10">
                 <div class="max-w-3xl">
                     <!-- Section Tag -->
-                    <div class="inline-flex items-center gap-3 mb-6 reveal">
-                        <span class="w-8 h-px bg-petrol"></span>
-                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">A Agência</span>
-                    </div>
-
                     <!-- Main Title -->
                     <h1 id="hero-title" aria-label="Audiovisual e Digital" class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-white mb-6">
                         <span data-blur-words aria-hidden="true">AUDIOVISUAL</span><br>
-                        <span class="text-slate-300" data-blur-words aria-hidden="true">&amp; DIGITAL</span>
+                        <span class="text-slate-100" data-blur-words aria-hidden="true">&amp; DIGITAL</span>
                     </h1>
 
                     <!-- Subtitle -->
-                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mb-8 reveal">
+                    <p class="text-base sm:text-lg text-slate-100 leading-relaxed max-w-xl mb-8 reveal">
                         Edição de vídeo de alto impacto, criação de sites e presença digital. Unimos precisão técnica de pós-produção e engenharia visual para elevar o padrão da sua marca.
                     </p>
 
-                    <!-- Geometric Rule (#155E75) -->
-                    <div class="flex items-center gap-3 mb-10 reveal">
-                        <div class="h-px w-24 sm:w-40 bg-petrol"></div>
-                        <div class="w-1.5 h-1.5 rotate-45 bg-petrol"></div>
-                        <div class="h-px w-12 bg-petrol/40"></div>
-                    </div>
-
                     <!-- CTA Buttons -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 reveal">
-                        <a href="#projetos" class="inline-flex items-center justify-center px-7 py-4 rounded-lg bg-petrol hover:bg-petrolLight text-white text-xs font-semibold tracking-widest uppercase transition-all">
-                            <span class="shiny-text">Iniciar Projeto</span>                        </a>
-                        <a href="#expertise" class="inline-flex items-center justify-center px-7 py-4 rounded-lg bg-midnight/70 hover:bg-midnight border border-petrol/50 hover:border-petrol text-slate-200 hover:text-white text-xs font-semibold tracking-widest uppercase backdrop-blur-md transition-all">
+                        <a href="#projetos" class="press inline-flex items-center justify-center px-7 py-4 rounded-lg bg-petrol hover:bg-petrolLight text-white text-sm font-semibold transition-colors">
+                            Iniciar Projeto
+                        </a>
+                        <a href="#expertise" class="press inline-flex items-center justify-center px-7 py-4 rounded-lg bg-midnight/70 hover:bg-midnight border border-petrol/50 hover:border-petrol text-slate-200 hover:text-white text-sm font-semibold backdrop-blur-md transition-colors">
                             Ver Expertise
                         </a>
                     </div>
@@ -440,31 +402,31 @@
         <!-- 3. BARRA DE TIMELINE INTERATIVA -->
         <section aria-label="Timeline de Produção" class="py-6 px-5 sm:px-8 border-y border-petrol/25 bg-midnight/50 backdrop-blur-md">
             <div class="max-w-7xl mx-auto">
-                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3">
-                    <span>TIMELINE // SLOC_MASTER_SEQ</span>
-                    <span id="timeline-percent" class="text-slate-300">00% RENDER</span>
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-200 mb-3">
+                    <span>Linha do tempo</span>
+                    <span id="timeline-percent" class="text-slate-100 tabular-nums">00%</span>
                 </div>
 
                 <!-- Tracks Container -->
                 <div class="relative rounded-lg bg-obsidian/80 border border-petrol/30 p-3 overflow-hidden">
                     <!-- Playhead -->
-                    <div id="timeline-playhead" class="absolute top-0 bottom-0 w-0.5 bg-petrol playhead-line z-20 transition-all duration-100" style="left: 4%;">
+                    <div id="timeline-playhead" class="absolute top-0 bottom-0 w-0.5 bg-petrol playhead-line z-20 " style="left: 4%;">
                         <div class="w-2.5 h-2.5 bg-petrol rotate-45 -ml-1 -mt-1"></div>
                     </div>
 
                     <!-- Track V1 -->
                     <div class="flex items-center gap-3 mb-2">
-                        <span class="w-8 text-[10px] font-mono font-semibold text-slate-400">V1</span>
+                        <span class="w-8 text-[10px] font-mono font-semibold text-slate-200">V1</span>
                         <div class="flex-1 h-5 rounded bg-midnight/90 border border-petrol/20 relative overflow-hidden flex gap-1 p-0.5">
                             <div class="h-full w-1/4 rounded-sm bg-petrol/35 border border-petrol/50 flex items-center px-2 text-[9px] text-slate-200 truncate">CORTE_DINAMICO.MP4</div>
-                            <div class="h-full w-2/5 rounded-sm bg-indigoDark/60 border border-petrol/35 flex items-center px-2 text-[9px] text-slate-300 truncate">RITMO_NARRATIVA.MOV</div>
-                            <div class="h-full flex-1 rounded-sm bg-petrol/25 border border-petrol/40 flex items-center px-2 text-[9px] text-slate-300 truncate">MASTER_4K</div>
+                            <div class="h-full w-2/5 rounded-sm bg-indigoDark/60 border border-petrol/35 flex items-center px-2 text-[9px] text-slate-100 truncate">RITMO_NARRATIVA.MOV</div>
+                            <div class="h-full flex-1 rounded-sm bg-petrol/25 border border-petrol/40 flex items-center px-2 text-[9px] text-slate-100 truncate">MASTER_4K</div>
                         </div>
                     </div>
 
                     <!-- Track FX -->
                     <div class="flex items-center gap-3 mb-2">
-                        <span class="w-8 text-[10px] font-mono font-semibold text-slate-400">FX</span>
+                        <span class="w-8 text-[10px] font-mono font-semibold text-slate-200">FX</span>
                         <div class="flex-1 h-5 rounded bg-midnight/90 border border-petrol/20 relative overflow-hidden flex gap-1 p-0.5">
                             <div class="h-full w-1/6 rounded-sm bg-transparent"></div>
                             <div class="h-full w-1/3 rounded-sm bg-indigoDark/70 border border-petrol/40 flex items-center px-2 text-[9px] text-slate-200 truncate">COLOR_GRADING_LUT</div>
@@ -474,7 +436,7 @@
 
                     <!-- Track UI -->
                     <div class="flex items-center gap-3">
-                        <span class="w-8 text-[10px] font-mono font-semibold text-slate-400">UI</span>
+                        <span class="w-8 text-[10px] font-mono font-semibold text-slate-200">UI</span>
                         <div class="flex-1 h-5 rounded bg-midnight/90 border border-petrol/20 relative overflow-hidden flex gap-1 p-0.5">
                             <div class="h-full w-2/5 rounded-sm bg-petrol/25 border border-petrol/40 flex items-center px-2 text-[9px] text-slate-200 truncate">WEB_ARCHITECTURE</div>
                             <div class="h-full flex-1 rounded-sm bg-indigoDark/55 border border-petrol/45 flex items-center px-2 text-[9px] text-slate-200 truncate">INTERACTIVE_DEPLOY</div>
@@ -490,13 +452,9 @@
                 <!-- Header -->
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
                     <div>
-                        <div class="inline-flex items-center gap-3 mb-4">
-                            <span class="w-8 h-px bg-petrol"></span>
-                            <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">Expertise</span>
-                        </div>
                         <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">O QUE FAZEMOS</h2>
                     </div>
-                    <p class="text-sm text-slate-400 max-w-md">
+                    <p class="text-sm text-slate-200 max-w-md">
                         Selecione uma frente abaixo para explorar os entregáveis técnicos e o padrão de acabamento da Agência SLOC.
                     </p>
                 </div>
@@ -506,13 +464,13 @@
                     <!-- Card 1 -->
                     <button type="button" data-service="edicao" class="expertise-card glass-card active-card text-left rounded-xl p-6 focus:outline-none">
                         <div class="flex items-center justify-between mb-6">
-                            <span class="text-xs font-mono text-petrolLight">01</span>
-                            <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            
+                            <svg class="w-5 h-5 text-slate-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                             </svg>
                         </div>
                         <h3 class="font-display font-bold text-xl text-white mb-2">Edição de Vídeo</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                             Corte dinâmico, narrativa, retenção e ritmo para formatos verticais e horizontais.
                         </p>
                     </button>
@@ -520,13 +478,13 @@
                     <!-- Card 2 -->
                     <button type="button" data-service="pos" class="expertise-card glass-card text-left rounded-xl p-6 focus:outline-none">
                         <div class="flex items-center justify-between mb-6">
-                            <span class="text-xs font-mono text-petrolLight">02</span>
-                            <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            
+                            <svg class="w-5 h-5 text-slate-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
                             </svg>
                         </div>
                         <h3 class="font-display font-bold text-xl text-white mb-2">Pós-Produção Audiovisual</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                             Color grading, motion graphics, sound design e finalização técnica.
                         </p>
                     </button>
@@ -534,13 +492,13 @@
                     <!-- Card 3 -->
                     <button type="button" data-service="sites" class="expertise-card glass-card text-left rounded-xl p-6 focus:outline-none">
                         <div class="flex items-center justify-between mb-6">
-                            <span class="text-xs font-mono text-petrolLight">03</span>
-                            <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            
+                            <svg class="w-5 h-5 text-slate-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
                             </svg>
                         </div>
                         <h3 class="font-display font-bold text-xl text-white mb-2">Criação de Sites</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                             Landing pages e sites de alta performance com acabamento visual autoral.
                         </p>
                     </button>
@@ -548,13 +506,13 @@
                     <!-- Card 4 -->
                     <button type="button" data-service="presenca" class="expertise-card glass-card text-left rounded-xl p-6 focus:outline-none">
                         <div class="flex items-center justify-between mb-6">
-                            <span class="text-xs font-mono text-petrolLight">04</span>
-                            <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            
+                            <svg class="w-5 h-5 text-slate-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
                             </svg>
                         </div>
                         <h3 class="font-display font-bold text-xl text-white mb-2">Presença Digital</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                             Direção visual integrada e consistência estética para marcas digitais.
                         </p>
                     </button>
@@ -564,9 +522,9 @@
                 <div class="glass-card rounded-xl p-6 sm:p-8 reveal" id="deliverables-panel">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                         <div class="lg:col-span-5">
-                            <span id="panel-tag" class="inline-block text-[11px] font-mono tracking-widest uppercase text-petrolLight mb-2">ENTREGÁVEIS // EDIÇÃO DE VÍDEO</span>
+                            <span id="panel-tag" class="inline-block text-sm font-medium text-petrolLight mb-2">Entregáveis</span>
                             <h3 id="panel-title" class="font-display font-bold text-2xl sm:text-3xl text-white mb-3">Edição de Vídeo de Alto Impacto</h3>
-                            <p id="panel-desc" class="text-sm text-slate-300 leading-relaxed">
+                            <p id="panel-desc" class="text-sm text-slate-100 leading-relaxed">
                                 Estruturamos cada corte para maximizar retenção e clareza narrativa, adaptando ritmo, enquadramento e dinâmica visual para campanhas, institucionais e redes sociais.
                             </p>
                         </div>
@@ -583,12 +541,8 @@
         <!-- 5. SEÇÃO PROCESSO (03 // FLUXO DE PRODUÇÃO) -->
         <section id="processo" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-petrol/20 bg-obsidian/40">
             <div class="max-w-7xl mx-auto">
-                <div class="mb-14 reveal">
-                    <div class="inline-flex items-center gap-3 mb-4">
-                        <span class="w-8 h-px bg-petrol"></span>
-                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">Fluxo de produção</span>
-                    </div>
-                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">RIGOR EM CADA ETAPA</h2>
+                <div class="mb-14 reveal flex flex-col md:flex-row md:items-end justify-between gap-8"><div>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">RIGOR EM CADA ETAPA</h2></div><figure class="studio-frame relative w-full md:w-[440px] shrink-0 rounded-xl overflow-hidden"><img src="assets/studio.jpg" alt="Ilha de edição da Agência SLOC com monitor de timeline e monitores de áudio" width="526" height="540" loading="lazy" decoding="async" class="w-full h-56 sm:h-64 object-cover" style="object-position:50% 38%;filter:brightness(1.2) saturate(1.1)"><div class="absolute inset-0 bg-gradient-to-t from-obsidian/60 via-transparent to-transparent"></div></figure>
                 </div>
 
                 <!-- Interactive 3-Step Selector -->
@@ -600,7 +554,7 @@
                                 <span class="font-display font-bold text-lg text-white">01. Direção &amp; Briefing</span>
                                 <span class="w-2 h-2 rounded-full bg-petrol"></span>
                             </div>
-                            <p class="text-xs text-slate-400 mt-1">Alinhamento estratégico, referências e arquitetura do projeto.</p>
+                            <p class="text-xs text-slate-200 mt-1">Alinhamento estratégico, referências e arquitetura do projeto.</p>
                         </button>
 
                         <button type="button" data-step="1" class="process-step glass-card w-full text-left rounded-xl p-5 focus:outline-none">
@@ -608,7 +562,7 @@
                                 <span class="font-display font-bold text-lg text-white">02. Edição, Design &amp; Código</span>
                                 <span class="w-2 h-2 rounded-full bg-slate-600 step-dot"></span>
                             </div>
-                            <p class="text-xs text-slate-400 mt-1">Execução técnica em ilha de edição, motion e desenvolvimento web.</p>
+                            <p class="text-xs text-slate-200 mt-1">Execução técnica em ilha de edição, motion e desenvolvimento web.</p>
                         </button>
 
                         <button type="button" data-step="2" class="process-step glass-card w-full text-left rounded-xl p-5 focus:outline-none">
@@ -616,7 +570,7 @@
                                 <span class="font-display font-bold text-lg text-white">03. Acabamento &amp; Entrega</span>
                                 <span class="w-2 h-2 rounded-full bg-slate-600 step-dot"></span>
                             </div>
-                            <p class="text-xs text-slate-400 mt-1">Revisão minuciosa, otimização de performance e masterização.</p>
+                            <p class="text-xs text-slate-200 mt-1">Revisão minuciosa, otimização de performance e masterização.</p>
                         </button>
                     </div>
 
@@ -624,11 +578,10 @@
                     <div class="lg:col-span-7 glass-card rounded-xl p-7 sm:p-10 min-h-[270px] flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-6">
-                                <span id="step-badge" class="px-3 py-1 rounded bg-petrol/25 border border-petrol/50 text-[11px] font-mono text-slate-200 tracking-widest uppercase">FASE 01 / 03</span>
-                                <span id="step-code" class="text-xs font-mono text-slate-400">DIR_BRIEFING</span>
+                                <span id="step-badge" class="px-3 py-1 rounded-md bg-petrol/25 border border-petrol/50 text-xs font-medium text-slate-100 tabular-nums">Etapa 1 de 3</span>
                             </div>
                             <h3 id="step-title" class="font-display font-bold text-2xl sm:text-3xl text-white mb-4">Direção &amp; Briefing</h3>
-                            <p id="step-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                            <p id="step-desc" class="text-sm sm:text-base text-slate-100 leading-relaxed max-w-[65ch] mb-6">
                                 Mapeamos objetivos de marca, público, referências estéticas e requisitos técnicos. Definimos a estrutura narrativa dos vídeos ou a arquitetura de informação do site antes de abrir qualquer timeline ou linha de código.
                             </p>
                         </div>
@@ -645,14 +598,9 @@
         <section id="projetos" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-petrol/20">
             <div class="max-w-4xl mx-auto">
                 <div class="text-center mb-12 reveal">
-                    <div class="inline-flex items-center justify-center gap-3 mb-4">
-                        <span class="w-8 h-px bg-petrol"></span>
-                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-slate-300">Projetos</span>
-                        <span class="w-8 h-px bg-petrol"></span>
-                    </div>
                     <h2 class="font-display font-bold text-4xl sm:text-6xl text-white tracking-tight mb-3">VAMOS PRODUZIR?</h2>
-                    <p class="text-sm sm:text-base text-slate-300 mb-8">Domínio técnico e acabamento de ponta. Fale direto com a gente ou monte o briefing abaixo.</p>
-                    <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg text-xs font-semibold tracking-widest uppercase star-border press"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Chamar no WhatsApp</a>
+                    <p class="text-sm sm:text-base text-slate-100 mb-8">Domínio técnico e acabamento de ponta. Fale direto com a gente ou monte o briefing abaixo.</p>
+                    <a href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg text-sm font-semibold wa-btn press"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Chamar no WhatsApp</a>
                 </div>
 
                 <!-- Interactive Briefing Form -->
@@ -660,7 +608,7 @@
                     <form id="briefing-form" class="space-y-6" novalidate>
                         <!-- Multi-select Service Chips -->
                         <div>
-                            <label class="block text-xs font-semibold tracking-widest uppercase text-slate-300 mb-3">
+                            <label class="block text-sm font-semibold text-slate-100 mb-3">
                                 Selecione os serviços de interesse
                             </label>
                             <div class="flex flex-wrap gap-2.5" id="service-chips">
@@ -674,24 +622,24 @@
                         <!-- Name & Contact -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
-                                <label for="input-name" class="block text-xs font-semibold tracking-widest uppercase text-slate-300 mb-2">Nome</label>
+                                <label for="input-name" class="block text-sm font-semibold text-slate-100 mb-2">Nome</label>
                                 <input id="input-name" type="text" required placeholder="Seu nome ou marca" class="w-full px-4 py-3.5 rounded-lg bg-obsidian/80 border border-petrol/40 focus:border-petrolLight focus:outline-none text-sm text-white placeholder-slate-500 transition-colors">
                             </div>
                             <div>
-                                <label for="input-contact" class="block text-xs font-semibold tracking-widest uppercase text-slate-300 mb-2">Contato</label>
+                                <label for="input-contact" class="block text-sm font-semibold text-slate-100 mb-2">Contato</label>
                                 <input id="input-contact" type="text" required placeholder="WhatsApp, Instagram ou canal preferido" class="w-full px-4 py-3.5 rounded-lg bg-obsidian/80 border border-petrol/40 focus:border-petrolLight focus:outline-none text-sm text-white placeholder-slate-500 transition-colors">
                             </div>
                         </div>
 
                         <!-- Project Details -->
                         <div>
-                            <label for="input-details" class="block text-xs font-semibold tracking-widest uppercase text-slate-300 mb-2">Detalhes do Projeto</label>
+                            <label for="input-details" class="block text-sm font-semibold text-slate-100 mb-2">Detalhes do Projeto</label>
                             <textarea id="input-details" rows="4" required placeholder="Conte brevemente sobre o objetivo, prazo e formato que você precisa..." class="w-full px-4 py-3.5 rounded-lg bg-obsidian/80 border border-petrol/40 focus:border-petrolLight focus:outline-none text-sm text-white placeholder-slate-500 transition-colors resize-none"></textarea>
                         </div>
 
                         <!-- Submit Button -->
                         <div class="pt-2">
-                            <button type="submit" class="star-border press w-full py-4 rounded-lg text-xs font-semibold tracking-[0.2em] uppercase inline-flex items-center justify-center gap-3">
+                            <button type="submit" class="wa-btn press w-full py-4 rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-3">
                                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Enviar briefing pelo WhatsApp
                             </button>
                         </div>
@@ -705,9 +653,9 @@
                             </svg>
                         </div>
                         <h3 class="font-display font-bold text-2xl text-white">Briefing pronto</h3>
-                        <p id="confirmation-summary" class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed"></p>
-                        <a id="wa-retry" href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 mr-2 rounded-lg text-xs font-semibold tracking-widest uppercase star-border press">WhatsApp não abriu? Clique aqui</a>
-                        <button type="button" id="reset-form-btn" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-midnight border border-petrol/50 hover:border-petrol text-xs font-semibold tracking-widest uppercase text-slate-200 hover:text-white transition-colors">
+                        <p id="confirmation-summary" class="text-sm text-slate-100 max-w-md mx-auto leading-relaxed"></p>
+                        <a id="wa-retry" href="https://wa.me/5587999954820?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20SLOC%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 mr-2 rounded-lg text-sm font-semibold wa-btn press">WhatsApp não abriu? Clique aqui</a>
+                        <button type="button" id="reset-form-btn" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-midnight border border-petrol/50 hover:border-petrol text-sm font-semibold text-slate-200 hover:text-white transition-colors">
                             Enviar Novo Briefing
                         </button>
                     </div>
@@ -743,7 +691,7 @@
             </a>
 
             <!-- Quick Links -->
-            <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium tracking-widest uppercase text-slate-400">
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-slate-200">
                 <a href="#agencia" class="hover:text-white transition-colors">A Agência</a>
                 <a href="#expertise" class="hover:text-white transition-colors">Expertise</a>
                 <a href="#processo" class="hover:text-white transition-colors">Processo</a>
@@ -751,7 +699,7 @@
             </div>
 
             <!-- Copyright -->
-            <p class="text-xs text-slate-500 tracking-wide">
+            <p class="text-xs text-slate-300 tracking-wide">
                 &copy; 2026 Agência SLOC
             </p>
         </div>
@@ -762,167 +710,246 @@
         /* =========================================================
            1. THREE.JS GLASSY 3D SCENE (Smoked Glass, Plates, Ribbon, Cubes)
         ========================================================= */
+        /* =========================================================
+           0. POINTER (compartilhado entre cena 3D e câmera em CSS)
+        ========================================================= */
+        const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+        window.addEventListener('pointermove', (e) => {
+            ptr.x = (e.clientX / window.innerWidth - 0.5) * 2;
+            ptr.y = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        function initParallax() {
+            const root = document.documentElement;
+            (function loop() {
+                ptr.sx += (ptr.x - ptr.sx) * 0.07;
+                ptr.sy += (ptr.y - ptr.sy) * 0.07;
+                root.style.setProperty('--mx', ptr.sx.toFixed(4));
+                root.style.setProperty('--my', ptr.sy.toFixed(4));
+                requestAnimationFrame(loop);
+            })();
+        }
+
+        /* =========================================================
+           1. CENA 3D — vidro (placas em cruz, fita, cubo) como na referência
+        ========================================================= */
         function initThreeScene() {
             const canvas = document.getElementById('bg-canvas');
             if (!canvas || typeof THREE === 'undefined') return;
 
             try {
-                const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.25 : 1.75));
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const idle = reduceMotion ? 0 : 1;
+
+                const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+                renderer.setClearColor(0x000000, 0);
+                const dprCap = window.innerWidth < 768 ? 1.5 : 2;
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, dprCap));
                 renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.outputEncoding = THREE.sRGBEncoding;
                 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-                renderer.toneMappingExposure = 1.1;
+                renderer.toneMappingExposure = 1.2;
 
                 const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+                camera.position.set(0, 0, 14);
 
-                const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-                camera.position.set(0, 0, 12);
+                /* ---- Ambiente de estúdio (softboxes) para reflexos no vidro ---- */
+                const envScene = new THREE.Scene();
+                envScene.background = new THREE.Color(0x0b1430);
+                function panel(w, h, pos, rgb) {
+                    const m = new THREE.Mesh(
+                        new THREE.PlaneGeometry(w, h),
+                        new THREE.MeshBasicMaterial({ color: new THREE.Color(rgb[0], rgb[1], rgb[2]), side: THREE.DoubleSide })
+                    );
+                    m.position.set(...pos);
+                    m.lookAt(0, 0, 0);
+                    envScene.add(m);
+                }
+                panel(12, 6, [0, 9, 3], [5, 5.6, 6.5]);      // softbox superior
+                panel(5, 9, [-9, 1, 3], [1.4, 1.8, 6]);      // índigo à esquerda
+                panel(5, 10, [9, 2, 3], [0.8, 4.2, 5.4]);    // ciano à direita
+                panel(12, 3, [0, -6, 7], [2, 2.8, 3.6]);     // preenchimento baixo
+                panel(16, 5, [0, 1, -9], [2.6, 3.2, 4.2]);   // contraluz
+                const pmrem = new THREE.PMREMGenerator(renderer);
+                scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+                pmrem.dispose();
 
-                // Controlled Cold Lighting (#155E75, #1E1B4B, subtle cool white speculars)
-                const ambientLight = new THREE.AmbientLight(0x0F172A, 1.4);
-                scene.add(ambientLight);
+                const key = new THREE.DirectionalLight(0xffffff, 1.1);
+                key.position.set(4, 6, 8);
+                scene.add(key);
+                const fill = new THREE.PointLight(0x22a7c9, 1.6, 40);
+                fill.position.set(-6, -3, 6);
+                scene.add(fill);
 
-                const petrolLight = new THREE.DirectionalLight(0x155E75, 2.8);
-                petrolLight.position.set(6, 5, 8);
-                scene.add(petrolLight);
-
-                const indigoLight = new THREE.PointLight(0x1E1B4B, 5, 30);
-                indigoLight.position.set(-7, -3, 5);
-                scene.add(indigoLight);
-
-                const rimLight = new THREE.DirectionalLight(0xE2E8F0, 1.4);
-                rimLight.position.set(-4, 8, -4);
-                scene.add(rimLight);
-
-                // Smoked Glass Material
-                const glassMaterial = new THREE.MeshPhysicalMaterial({
-                    color: 0x0F172A,
-                    emissive: 0x090D16,
-                    emissiveIntensity: 0.25,
-                    metalness: 0.15,
-                    roughness: 0.12,
-                    transmission: 0.72,
-                    transparent: true,
-                    opacity: 0.78,
-                    reflectivity: 0.9,
-                    clearcoat: 1.0,
-                    clearcoatRoughness: 0.08,
+                /* ---- Materiais ---- */
+                const glass = new THREE.MeshPhysicalMaterial({
+                    color: 0x7fcbe8, metalness: 0.0, roughness: 0.04,
+                    transparent: true, opacity: 0.26,
+                    clearcoat: 1, clearcoatRoughness: 0.03,
+                    envMapIntensity: 1.5, reflectivity: 1,
+                    side: THREE.DoubleSide, depthWrite: false
                 });
+                const glassDense = glass.clone();
+                glassDense.opacity = 0.34;
+                glassDense.envMapIntensity = 1.9;
+                const edgeMat = new THREE.LineBasicMaterial({ color: 0xc9f3ff, transparent: true, opacity: 0.85 });
 
-                const edgeMaterial = new THREE.LineBasicMaterial({
-                    color: 0x155E75,
-                    transparent: true,
-                    opacity: 0.65
-                });
+                function withEdges(mesh, angle) {
+                    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, angle || 30), edgeMat));
+                    return mesh;
+                }
+                function roundedRect(w, h, r) {
+                    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+                    s.moveTo(x + r, y);
+                    s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+                    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+                    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+                    return s;
+                }
+                function plate(w, h, depth) {
+                    const geo = new THREE.ExtrudeGeometry(roundedRect(w, h, 0.06), {
+                        depth, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 2, curveSegments: 6
+                    });
+                    geo.translate(0, 0, -depth / 2);
+                    return withEdges(new THREE.Mesh(geo, glass), 35);
+                }
+                function glassCube(size) {
+                    const geo = new THREE.ExtrudeGeometry(roundedRect(size, size, 0.05), {
+                        depth: size, bevelEnabled: true, bevelThickness: size * 0.07, bevelSize: size * 0.07, bevelSegments: 3, curveSegments: 4
+                    });
+                    geo.translate(0, 0, -size / 2);
+                    return withEdges(new THREE.Mesh(geo, glassDense), 35);
+                }
 
-                const mainGroup = new THREE.Group();
-                scene.add(mainGroup);
+                const world = new THREE.Group();
+                scene.add(world);
 
-                // 1) Overlapping Floating Rectangular Glass Plates
-                const platesGroup = new THREE.Group();
-                const plateGeo1 = new THREE.BoxGeometry(2.6, 3.6, 0.12);
-                const plate1 = new THREE.Mesh(plateGeo1, glassMaterial);
-                plate1.add(new THREE.LineSegments(new THREE.EdgesGeometry(plateGeo1), edgeMaterial));
-                plate1.position.set(-4.2, 1.4, -1.2);
-                plate1.rotation.set(0.25, 0.45, -0.15);
+                /* 1) Placas de vidro em cruz (como o "+" da referência) */
+                const cross = new THREE.Group();
+                const plateV = plate(1.5, 4.4, 0.1);
+                const plateH = plate(4.4, 1.5, 0.1);
+                plateH.position.z = -0.35;
+                cross.add(plateV, plateH);
+                world.add(cross);
 
-                const plateGeo2 = new THREE.BoxGeometry(3.2, 1.8, 0.12);
-                const plate2 = new THREE.Mesh(plateGeo2, glassMaterial);
-                plate2.add(new THREE.LineSegments(new THREE.EdgesGeometry(plateGeo2), edgeMaterial));
-                plate2.position.set(-3.1, 0.7, -0.4);
-                plate2.rotation.set(0.18, 0.35, 0.1);
+                /* 2) Cubo de vidro */
+                const cube = glassCube(1.25);
+                world.add(cube);
 
-                platesGroup.add(plate1, plate2);
-                mainGroup.add(platesGroup);
+                /* 3) Fita de vidro ondulada */
+                const RS = 140;
+                const ribbonPos = new Float32Array((RS + 1) * 2 * 3);
+                const ribbonIdx = [];
+                for (let i = 0; i < RS; i++) {
+                    const a = i * 2;
+                    ribbonIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+                }
+                const ribbonGeo = new THREE.BufferGeometry();
+                ribbonGeo.setAttribute('position', new THREE.BufferAttribute(ribbonPos, 3));
+                ribbonGeo.setIndex(ribbonIdx);
+                const ribbon = new THREE.Mesh(ribbonGeo, glass);
+                ribbon.frustumCulled = false;
+                world.add(ribbon);
+                const tmp = new THREE.Vector3();
+                function updateRibbon(t) {
+                    for (let i = 0; i <= RS; i++) {
+                        const u = i / RS;
+                        const x = -5 + u * 17;
+                        const y = -3.6 + u * 3.4 + Math.sin(u * 3.4 + t * 0.55) * 0.7;
+                        const z = -0.8 + Math.sin(u * 5.2 + t * 0.7) * 0.9;
+                        const ang = u * 5.4 + t * 0.35;
+                        const w = Math.pow(Math.sin(u * Math.PI), 0.8) * (0.62 + 0.14 * Math.sin(u * 9 + t));
+                        tmp.set(0, Math.cos(ang) * w, Math.sin(ang) * w);
+                        const k = i * 6;
+                        ribbonPos[k] = x; ribbonPos[k + 1] = y + tmp.y; ribbonPos[k + 2] = z + tmp.z;
+                        ribbonPos[k + 3] = x; ribbonPos[k + 4] = y - tmp.y; ribbonPos[k + 5] = z - tmp.z;
+                    }
+                    ribbonGeo.attributes.position.needsUpdate = true;
+                    ribbonGeo.computeVertexNormals();
+                }
+                updateRibbon(0);
 
-                // 2) Fluid Translucent Liquid Glass Ribbon crossing the composition
-                const curvePoints = [
-                    new THREE.Vector3(-9, -3.5, -3),
-                    new THREE.Vector3(-3, -1.2, -1.5),
-                    new THREE.Vector3(2.5, 0.8, -0.8),
-                    new THREE.Vector3(8.5, 3.2, -2.5)
-                ];
-                const ribbonCurve = new THREE.CatmullRomCurve3(curvePoints);
-                const ribbonGeo = new THREE.TubeGeometry(ribbonCurve, 90, 0.36, 20, false);
-                const ribbonMesh = new THREE.Mesh(ribbonGeo, glassMaterial);
-                mainGroup.add(ribbonMesh);
+                /* ---- Layout responsivo ---- */
+                const layout = { s: 1, side: 1 };
+                function applyLayout() {
+                    const aspect = window.innerWidth / window.innerHeight;
+                    const halfW = Math.tan(THREE.MathUtils.degToRad(20)) * 14 * aspect;
+                    layout.s = window.innerWidth < 768 ? 0.62 : window.innerWidth < 1100 ? 0.82 : 1;
+                    layout.side = halfW;
+                    world.scale.setScalar(layout.s);
+                }
+                applyLayout();
 
-                // 3) Faceted Geometric Glass Cubes floating gently
-                const cubes = [];
-                const cubeConfigs = [
-                    { size: 1.25, pos: [4.2, 1.8, 0.5], rotSpeed: [0.004, 0.006] },
-                    { size: 0.85, pos: [3.2, -2.2, 1.2], rotSpeed: [-0.005, 0.004] },
-                    { size: 0.65, pos: [-2.4, -2.6, 0.8], rotSpeed: [0.006, -0.005] }
-                ];
-
-                cubeConfigs.forEach(cfg => {
-                    const geo = new THREE.BoxGeometry(cfg.size, cfg.size, cfg.size);
-                    const mesh = new THREE.Mesh(geo, glassMaterial);
-                    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMaterial));
-                    mesh.position.set(...cfg.pos);
-                    mesh.userData = { baseY: cfg.pos[1], rotSpeed: cfg.rotSpeed };
-                    mainGroup.add(mesh);
-                    cubes.push(mesh);
-                });
-
-                // Mouse Parallax & Scroll Tracking
-                let targetMouseX = 0, targetMouseY = 0;
-                let currentMouseX = 0, currentMouseY = 0;
-                let scrollProgress = 0;
-
-                window.addEventListener('mousemove', (e) => {
-                    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-                    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-                });
-
-                window.addEventListener('scroll', () => {
-                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-                    scrollProgress = window.scrollY / maxScroll;
-                }, { passive: true });
+                // posições base (em fração da meia-largura visível)
+                const base = {
+                    cross: [0.10, 0.46, -1.0],
+                    cube: [0.62, -0.62, 1.2]
+                };
 
                 window.addEventListener('resize', () => {
                     camera.aspect = window.innerWidth / window.innerHeight;
                     camera.updateProjectionMatrix();
                     renderer.setSize(window.innerWidth, window.innerHeight);
+                    applyLayout();
                 });
 
-                // Animation Loop
+                let scrollProgress = 0, scrollSmooth = 0;
+                window.addEventListener('scroll', () => {
+                    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    scrollProgress = window.scrollY / max;
+                }, { passive: true });
+
+                /* ---- Loop ---- */
                 const clock = new THREE.Clock();
-                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 let running = true;
                 document.addEventListener('visibilitychange', () => {
-                    const wasRunning = running;
+                    const was = running;
                     running = !document.hidden;
-                    if (running && !wasRunning && !reduceMotion) animate();
+                    if (running && !was) animate();
                 });
+
                 function animate() {
                     if (!running) return;
-                    if (!reduceMotion) requestAnimationFrame(animate);
-                    const t = clock.getElapsedTime();
+                    requestAnimationFrame(animate);
+                    const t = clock.getElapsedTime() * idle;
+                    scrollSmooth += (scrollProgress - scrollSmooth) * 0.06;
+                    const sp = scrollSmooth;
+                    const h = layout.side;
 
-                    // Smooth Mouse Interpolation
-                    currentMouseX += (targetMouseX - currentMouseX) * 0.05;
-                    currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+                    // grupo inteiro: inclina com o cursor e gira/desloca com a rolagem
+                    world.rotation.y = ptr.sx * 0.32 + sp * 0.9;
+                    world.rotation.x = ptr.sy * 0.18;
+                    world.position.x = Math.sin(sp * Math.PI * 2) * 1.6 - ptr.sx * 0.35;
+                    world.position.y = sp * 2.6 - ptr.sy * 0.25;
 
-                    mainGroup.rotation.y = currentMouseX * 0.22 + scrollProgress * 0.55;
-                    mainGroup.rotation.x = currentMouseY * 0.14;
-                    mainGroup.position.y = scrollProgress * 2.2;
+                    // paralaxe por profundidade
+                    const mob = layout.s < 0.7;
+                    cross.position.set(
+                        (mob ? 0.55 : base.cross[0]) * h / layout.s + ptr.sx * 0.9,
+                        (mob ? 3.4 : base.cross[1] * h / layout.s * 0.55) + Math.sin(t * 0.8) * 0.22 - ptr.sy * 0.6,
+                        base.cross[2]
+                    );
+                    cross.rotation.set(0.28 + ptr.sy * 0.25, -0.5 + ptr.sx * 0.45 + Math.sin(t * 0.4) * 0.08, -0.12 + Math.sin(t * 0.5) * 0.04);
 
-                    // Gentle Floating Motion
-                    platesGroup.position.y = Math.sin(t * 0.7) * 0.25;
-                    ribbonMesh.rotation.z = Math.sin(t * 0.4) * 0.06;
+                    cube.position.set(
+                        base.cube[0] * h / layout.s + ptr.sx * 1.5,
+                        base.cube[1] * h / layout.s * 0.9 + Math.sin(t * 0.9) * 0.2 - ptr.sy * 1.1,
+                        base.cube[2]
+                    );
+                    cube.rotation.set(0.5 + t * 0.22 + ptr.sy * 0.6, 0.7 + t * 0.3 + ptr.sx * 0.8, 0.1);
 
-                    cubes.forEach((cube, idx) => {
-                        cube.rotation.x += cube.userData.rotSpeed[0];
-                        cube.rotation.y += cube.userData.rotSpeed[1];
-                        cube.position.y = cube.userData.baseY + Math.sin(t * 0.9 + idx * 1.5) * 0.22;
-                    });
+                    if (idle) updateRibbon(t);
+                    ribbon.position.y = -ptr.sy * 0.5;
+
+                    fill.position.set(-6 + ptr.sx * 6, -3 - ptr.sy * 4, 6);
 
                     renderer.render(scene, camera);
                 }
                 animate();
             } catch (err) {
-                // Graceful fallback to CSS ambient glow if WebGL fails
+                console.warn('WebGL indisponível, usando fundo CSS.', err);
                 canvas.style.display = 'none';
             }
         }
@@ -937,6 +964,7 @@
             const setMenu = (open) => {
                 mobileMenu.classList.toggle('open', open);
                 menuBtn.setAttribute('aria-expanded', String(open));
+                menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
             };
             menuBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
             document.querySelectorAll('.mobile-link').forEach(link => {
@@ -965,20 +993,21 @@
                 if (reduceMotion || !container.animate) { update(); return; }
                 const out = container.animate(
                     [{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(2px)', transform: 'translateY(-4px)' }],
-                    { duration: 150, easing: 'ease-in-out', fill: 'forwards' }
+                    { duration: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }
                 );
                 out.onfinish = () => {
                     update();
                     out.cancel();
                     container.animate(
                         [{ opacity: 0, filter: 'blur(2px)', transform: 'translateY(4px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
-                        { duration: 250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                        { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
                     );
                 };
             }
 
             // Glass Card Hover Spotlight
-            document.querySelectorAll('.glass-card').forEach(card => {
+            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            if (finePointer) document.querySelectorAll('.glass-card').forEach(card => {
                 card.addEventListener('mousemove', (e) => {
                     const rect = card.getBoundingClientRect();
                     card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
@@ -986,10 +1015,9 @@
                 });
             });
 
-            // Scroll-Synced Timeline Playhead & Timecode
+            // Scroll-Synced Timeline Playhead
             const playhead = document.getElementById('timeline-playhead');
             const timelinePercent = document.getElementById('timeline-percent');
-            const liveTimecode = document.getElementById('live-timecode');
 
             function updateScrollTelemetry() {
                 const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -999,14 +1027,7 @@
                     playhead.style.left = `${4 + progress * 92}%`;
                 }
                 if (timelinePercent) {
-                    timelinePercent.textContent = `${String(Math.round(progress * 100)).padStart(2, '0')}% RENDER`;
-                }
-                if (liveTimecode) {
-                    const totalFrames = Math.floor(progress * 3600); // 2 min at 30fps
-                    const frames = totalFrames % 30;
-                    const seconds = Math.floor(totalFrames / 30) % 60;
-                    const minutes = Math.floor(totalFrames / 1800) % 60;
-                    liveTimecode.textContent = `00:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+                    timelinePercent.textContent = `${String(Math.round(progress * 100)).padStart(2, '0')}%`;
                 }
             }
             window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
@@ -1015,7 +1036,7 @@
             // Expertise Interactive Panel Data
             const expertiseData = {
                 edicao: {
-                    tag: 'ENTREGÁVEIS // EDIÇÃO DE VÍDEO',
+                    tag: 'Entregáveis',
                     title: 'Edição de Vídeo de Alto Impacto',
                     desc: 'Estruturamos cada corte para maximizar retenção e clareza narrativa, adaptando ritmo, enquadramento e dinâmica visual para campanhas, institucionais e redes sociais.',
                     items: [
@@ -1026,7 +1047,7 @@
                     ]
                 },
                 pos: {
-                    tag: 'ENTREGÁVEIS // PÓS-PRODUÇÃO AUDIOVISUAL',
+                    tag: 'Entregáveis',
                     title: 'Pós-Produção & Acabamento Técnico',
                     desc: 'Elevamos a percepção de valor do seu material bruto com tratamento de cor cinematográfico, elementos gráficos em movimento e desenho sonoro preciso.',
                     items: [
@@ -1037,7 +1058,7 @@
                     ]
                 },
                 sites: {
-                    tag: 'ENTREGÁVEIS // CRIAÇÃO DE SITES',
+                    tag: 'Entregáveis',
                     title: 'Sites & Landing Pages Autorais',
                     desc: 'Desenvolvemos interfaces rápidas, responsivas e visualmente marcantes, projetadas para converter visitantes e reforçar o posicionamento da sua marca.',
                     items: [
@@ -1048,7 +1069,7 @@
                     ]
                 },
                 presenca: {
-                    tag: 'ENTREGÁVEIS // PRESENÇA DIGITAL',
+                    tag: 'Entregáveis',
                     title: 'Direção Visual & Consistência',
                     desc: 'Integramos audiovisual e design digital para construir perfis e ecossistemas coerentes, garantindo unidade estética em cada ponto de contato.',
                     items: [
@@ -1096,22 +1117,19 @@
             // Process Interactive Steps Data
             const processData = [
                 {
-                    badge: 'FASE 01 / 03',
-                    code: 'DIR_BRIEFING',
+                    badge: 'Etapa 1 de 3',
                     title: 'Direção & Briefing',
                     desc: 'Mapeamos objetivos de marca, público, referências estéticas e requisitos técnicos. Definimos a estrutura narrativa dos vídeos ou a arquitetura de informação do site antes de abrir qualquer timeline ou linha de código.',
                     tags: ['Diagnóstico Visual', 'Roteiro & Estrutura', 'Cronograma Técnico']
                 },
                 {
-                    badge: 'FASE 02 / 03',
-                    code: 'PROD_EXECUTION',
+                    badge: 'Etapa 2 de 3',
                     title: 'Edição, Design & Código',
                     desc: 'Executamos o projeto com precisão: montagem em ilha de edição, color grading, motion graphics e desenvolvimento front-end responsivo, sempre alinhados à identidade da marca.',
                     tags: ['Ilha de Edição', 'Motion & Cor', 'Desenvolvimento Web']
                 },
                 {
-                    badge: 'FASE 03 / 03',
-                    code: 'MASTER_DEPLOY',
+                    badge: 'Etapa 3 de 3',
                     title: 'Acabamento & Entrega',
                     desc: 'Revisamos cada detalhe quadro a quadro e testamos performance em múltiplos dispositivos. Entregamos os arquivos masterizados e o site pronto para publicação imediata.',
                     tags: ['Controle de Qualidade', 'Exportação Master', 'Publicação & Suporte']
@@ -1119,7 +1137,7 @@
             ];
 
             const stepBadge = document.getElementById('step-badge');
-            const stepCode = document.getElementById('step-code');
+            
             const stepTitle = document.getElementById('step-title');
             const stepDesc = document.getElementById('step-desc');
             const stepTags = document.getElementById('step-tags');
@@ -1129,11 +1147,11 @@
                 const step = processData[index];
                 const apply = () => {
                 stepBadge.textContent = step.badge;
-                stepCode.textContent = step.code;
+                
                 stepTitle.textContent = step.title;
                 stepDesc.textContent = step.desc;
                 stepTags.innerHTML = step.tags.map(t => `
-                    <span class="px-3 py-1.5 rounded-md bg-obsidian/80 border border-petrol/35 text-xs text-slate-300">${t}</span>
+                    <span class="px-3 py-1.5 rounded-md bg-obsidian/80 border border-petrol/35 text-xs text-slate-100">${t}</span>
                 `).join('');
                 };
                 if (animated) swapContent(stepPanel, apply); else apply();
@@ -1250,6 +1268,7 @@
 
         // Start Everything on Window Load
         window.onload = function () {
+            initParallax();
             initThreeScene();
             initUI();
         };
